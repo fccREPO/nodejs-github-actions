@@ -1,0 +1,11 @@
+version: '3.8'
+
+services:
+  app:
+    build: .
+    container_name: devops-success-app
+    ports:
+      - "4545:4545"
+    environment:
+      - PORT=4545
+    restart: always
