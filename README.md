@@ -29,9 +29,10 @@ When you upload your code to GitHub, it "triggers" a helper called **GitHub Acti
 
 ### Step 2: GitHub Actions Workflow
 The file in `.github/workflows/deploy.yml` acts as a set of instructions for GitHub:
-1.  **Connect to Server:** GitHub uses a secure "digital key" (SSH) to log into your remote server.
-2.  **Pull Changes:** It downloads the newest version of your code from GitHub to the server.
-3.  **Restart App:** It tells Docker to rebuild the app so the new changes are live.
+1.  **Build & Push:** GitHub builds your Docker image and uploads it to **Docker Hub**.
+2.  **Connect to Server:** GitHub uses a secure "digital key" (SSH) to log into your remote server.
+3.  **Pull Changes:** It downloads the updated `docker-compose.yml` and pulls the fresh image from Docker Hub.
+4.  **Restart App:** It restarts the container using the new image.
 
 ---
 
@@ -40,10 +41,12 @@ The file in `.github/workflows/deploy.yml` acts as a set of instructions for Git
 To make the automation work, you need to tell GitHub where your server is and give it the keys.
 
 ### 1. Add "Secrets" to GitHub
-Go to your GitHub Repository > **Settings** > **Secrets and variables** > **Actions** and add these three things:
+Go to your GitHub Repository > **Settings** > **Secrets and variables** > **Actions** and add these five things:
 *   `SERVER_HOST`: Your server's address (like an IP address).
 *   `SERVER_USER`: Your login name for the server (e.g., `ubuntu`).
 *   `SSH_PRIVATE_KEY`: Your private digital key that allows access to the server.
+*   `DOCKERHUB_USERNAME`: Your Docker Hub username (`fesconoc`).
+*   `DOCKERHUB_TOKEN`: Your Docker Hub Access Token (generated in Docker Hub settings).
 
 ### 2. Update the Folder Path
 In the file `.github/workflows/deploy.yml`, find the line that says `cd /path/to/your/app` and change it to the actual folder location on your server.

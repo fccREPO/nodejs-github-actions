@@ -2,7 +2,7 @@ version: '3.8'
 
 services:
   app:
-    build: .
+    image: fesconoc/devops-success-app:latest
     container_name: devops-success-app
     ports:
       - "4545:4545"
